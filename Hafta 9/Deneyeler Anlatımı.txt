@@ -1,0 +1,54 @@
+Denye 1
+Wireshark'ı açtım ve Ethernet arayüzü paketler yakalmak için Capture işlemi başlatıldı ve 2 random siteye girdim ondansonra 
+File → Save As ile trafik.pcapng adıyla kaydettim ve Dosyayı mini_siem.py ile aynı klasöre koydum.
+
+Denye 2
+(trafik.pcapng) kaydettiğim dosyada terminalda açtım ve (python mini_siem.py) --pcap trafik.pcapng ve bana 
+Total Packets : 475
+Total Alerts  : 4
+Known ARP IPs : 10 sonüç cıktı
+ve Mini SIEM kullanarak ağ trafiğini izledim ve şüpheli aktiviteleri tespit etmeye odaklandım
+Mini SIEM güvenlik olaylarını tespit etmeye ve uyarılar oluşturmaya odaklanırken, TShark paketlerin yakalanmasını ve ayrıntılı olarak incelenmesini sağlar.
+
+
+Denye 3
+TShark kullanarak python mini_siem.py --interface 1 terminalda yazdım ve bana 
+Total Packets : 475
+Total Alerts  : 4
+Known ARP IPs : 10 sonüç cıktı
+ve TShark kullanarak ağ arayüzü üzerinden paketleri gerçek zamanlı olarak yakaladım ve analiz ettim.
+Canlı analizde paketler ağ üzerinden geçerken anlık olarak incelenir. Kayıtlı dosya analizinde ise daha önce yakalanıp PCAP formatında kaydedilmiş paketler sonradan incelenebilir.
+Canlı analiz anlık ağ trafiğini gözlemlemeyi sağlarken, kayıtlı dosya analizi geçmiş ağ trafiğini tekrar inceleme ve detaylı analiz yapma imkânı sunar.
+
+
+Denye 4
+ARP: arp filtresi ile ARP paketleri incelenmiştir.
+TCP SYN: tcp.flags.syn == 1 && tcp.flags.ack == 0 filtresi ile ilk SYN paketleri incelenmiştir.
+DNS: dns.flags.response == 0 filtresi ile DNS sorguları incelenmiştir.
+HTTP: http.request filtresi ile HTTP istekleri incelenmiştir.
+
+Alarm Doğrulama: Filtre sonuçları üzerinden paket numaraları, zaman bilgileri ve ilgili protokol başlık alanları incelenmiştir
+
+Sonuç:  Wireshark sayesinde farklı protokollere ait paketler ayrı ayrı filtrelenmiş ve ağ trafiği detaylı olarak incelenmiştir
+
+
+
+
+Denye 5
+Varsayılan Total Packets : 475 Total Alerts  : 4 Known ARP IPs : 10 
+Düşük eşik Total Packets : 475 Total Alerts  : 21 Known ARP IPs : 10 
+Yüksek eşik Total Packets : 475 Total Alerts  : 4 Known ARP IPs : 10
+
+
+
+
+Denye 6
+Olay zamanı                2041.193850 saniye (Wireshark zaman sütunundaki değer)
+Kaynak/hedef IP            172.16.107.23 → 3.224.130.214
+Protokol ve OSI katmanı    TCP, OSI Katman 4 (Taşıma Katmanı). Port 443 üzerinden HTTPS trafiğiyle ilişkili
+Alarm türü                 Normal trafik gözlemi – TCP Keep-Alive
+Wireshark paket numarası   50410 ve 50411
+Gözlenen delil             50410 numaralı pakette TCP Keep-Alive, 50411 numaralı pakette TCP.
+Alternatif normal açıklama   HTTPS bağlantısının açık tutulması ve bağlantının aktif olduğunun ve normal TCP.
+Risk değerlendirmesi   Düşük risk ve  görüntülenen paketlerde tek başına saldırı.
+Önerilen müdahale    Trafik izlenmeye devam edilmeli, gerekirse hedef IP ve bağlantı geçmişi incelenmelidir.

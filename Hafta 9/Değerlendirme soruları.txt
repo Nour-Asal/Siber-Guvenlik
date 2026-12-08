@@ -1,0 +1,42 @@
+1.Wireshark ile Mini SIEM arasındaki fark nedir?
+
+  . Wireshark paketleri yakalamak ve ayrıntılı incelemek için kullanılır
+  . Mini SIEM ise ağ trafiğini analiz ederek şüpheli aktiviteleri tespit eder ve alarm üretir.
+
+2.TShark ne işe yarar?
+
+  .paketlerini terminal üzerinden yakalamak ve analiz etmek için kullanılır.
+
+3.Sliding Time Window neden kullanılır?
+
+  .Belirli bir zaman aralığındaki paket sayısını takip ederek yoğun ve şüpheli trafik aktivitelerini tespit etmek için kullanılır.
+
+4.SYN ve ACK bayraklarının anlamı nedir?
+
+  .SYN ve TCP bağlantı başlatmak için kullanılır
+  .ACK ise alınan paketlerin onaylandığını belirtir.
+  
+5.ARP eşleşme değişimi kesin saldırı kanıtı mıdır?
+
+  .Hayır. IP-MAC eşleşmesinin değişmesi normal ağ değişikliklerinden de kaynaklanabilir
+6.HTTP 401 yanıtı neden tek başına saldırı göstergesi değildir?
+
+  .Çünkü 401 yanıtı kimlik doğrulamanın başarısız olduğunu veya gerekli kimlik bilgilerinin eksik olduğunu gösterir
+  
+7.HTTPS içindeki HTTP istekleri neden normal yakalamada okunamaz?
+
+  .ünkü HTTPS trafiği TLS ile şifrelenir.
+  
+8.Eşik değerinin düşürülmesi hangi riski artırır?
+
+  .Yanlış alarm (False Positive) riskini artırır.
+  
+9.SIEM, IDS ve SOC arasındaki fark nedir?
+
+  .SIEM: Logları toplar, analiz eder ve alarm üretir.
+  .IDS: Ağdaki şüpheli aktiviteleri tespit eder.
+  .SOC: Güvenlik olaylarını izleyen, analiz eden ve müdahale eden ekiptir.
+  
+10.Bir alarmı doğrulamak için hangi ek deliller gerekir
+
+  .Paket numarası, zaman bilgisi, kaynak ve hedef IP adresleri, portlar, protokol başlıkları ve trafik yoğunluğu gibi ek deliller gerekir.
